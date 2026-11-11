@@ -1,0 +1,36 @@
+docs/agents/building-guidelines.md
+  s_79ababbb7c4c98::t_9cc9f3d323827f 1-186
+docs/prototype/decisions.md
+  s_79ababbb7c4c98::t_9c51bcba980180 1-156
+  s_79ababbb7c4c98::t_f507bb8c92e23a 157
+docs/prototype/features.md
+  s_79ababbb7c4c98::t_85381a6027353a 1-191
+docs/prototype/references.md
+  s_79ababbb7c4c98::t_0ed4c868a1fe01 1-139
+docs/prototype/README.md
+  s_79ababbb7c4c98::t_8f04729c85b192 1-86
+AGENTS.md
+  s_79ababbb7c4c98::t_e4c560f3b3f955 33-34,36-38
+GLOSSARY.md
+  s_79ababbb7c4c98::t_2ea34164cbe1e3 30-96
+docs/PRODUCT.md
+  s_79ababbb7c4c98::t_c519d5e5c9c008 46-52
+docs/research/2026-11-05-apple-pencil-ink.md
+  s_79ababbb7c4c98::t_f8923278a819b2 1-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "05de5bd92dbda305ad0c2c6977246fbc7a9d9634",
+  "prompts": {},
+  "sessions": {
+    "s_79ababbb7c4c98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dcd64e36-c19d-4b56-a500-3b683aa8b834",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Brandon Ly <git@brndn.ly>"
+    }
+  }
+}
