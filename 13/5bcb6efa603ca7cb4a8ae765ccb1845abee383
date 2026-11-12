@@ -1,0 +1,19 @@
+AGENTS.md
+  s_df242022ec62fc::t_09d9cdb0890930 26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "135bcb6efa603ca7cb4a8ae765ccb1845abee383",
+  "prompts": {},
+  "sessions": {
+    "s_df242022ec62fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "052c6081-9144-430f-9cef-5829ae6e77e9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Brandon Ly <git@brndn.ly>"
+    }
+  }
+}
