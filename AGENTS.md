@@ -23,6 +23,8 @@ one as published.
   then remove it.
 - Keep docs machine-agnostic: refer to env variables and scripts in place of hostnames, ports,
   home paths and internal URLs.
+- Chat stays in chat. Code, commits, PRs, issues and docs carry the product and the code only:
+  leave out what was said in conversation and any name or personal detail from it.
 
 ## Before you…
 
