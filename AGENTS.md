@@ -37,8 +37,10 @@ one as published.
   and `docs/adr/`, then record the decision as the next numbered ADR.
 - **open, push to or land a PR, or push docs to `main`**: read
   [docs/agents/pull-requests.md](docs/agents/pull-requests.md).
-- **deliver `ready-for-agent` work unattended, or review a diff with subagents**: follow
-  [docs/agents/afk-slice-workflow.md](docs/agents/afk-slice-workflow.md).
+- **deliver a change** (a one-line fix to a whole spec, unattended or not), or decide when to stop
+  for the developer: follow [docs/agents/delivery-workflow.md](docs/agents/delivery-workflow.md).
+- **review a PR or diff**: follow [REVIEW.md](REVIEW.md), and "Review rounds" in
+  [docs/agents/delivery-workflow.md](docs/agents/delivery-workflow.md) for subagent reviewers.
 
 ## Agent skills
 

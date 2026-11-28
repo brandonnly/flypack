@@ -4,9 +4,8 @@ How a change reaches `main`.
 
 ## When to open a PR
 
-- **With the developer in the loop**: iterate on a branch and show each change. Open the PR, which
-  starts the review bots, once the developer approves the logic and UI.
-- **Planned work run unattended** follows [afk-slice-workflow.md](afk-slice-workflow.md).
+Every change follows [delivery-workflow.md](delivery-workflow.md). Its checkpoints say when the
+developer sees a change before the PR opens.
 
 ## Where a change lands
 
@@ -23,8 +22,10 @@ How a change reaches `main`.
 - Title: `<type>(<scope>): <subject>` with the narrowest accurate scope (`brand`, `tokens`, `docs`,
   `repo`, and app areas once they exist). `docs` is a type, not a scope. The title becomes the
   squash commit subject.
-- Body: write it with the `pr` skill. Put `Closes #<n>` before each issue the PR finishes and
-  `Part of #<n>` before a parent spec, so landing closes exactly the finished issues.
+- Body: write it with the `pr` skill, in the sections of
+  [the PR template](../../.github/pull_request_template.md). Put `Closes #<n>` before each issue
+  the PR finishes and `Part of #<n>` before a parent spec, so landing closes exactly the finished
+  issues.
 
 ## Evidence
 
