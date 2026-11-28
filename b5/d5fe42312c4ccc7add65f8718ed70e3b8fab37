@@ -1,0 +1,31 @@
+docs/agents/delivery-workflow.md
+  s_d2b5b8458c6615::t_005fd767666169 1-309
+.github/pull_request_template.md
+  s_d2b5b8458c6615::t_6f38b7cb5aaca9 1-27
+REVIEW.md
+  s_d2b5b8458c6615::t_f8a6da1908c3ba 1-58
+.coderabbit.yaml
+  s_d2b5b8458c6615::t_e84030cfc55308 20
+AGENTS.md
+  s_d2b5b8458c6615::t_40a863d45c3882 40-43
+cubic.yaml
+  s_d2b5b8458c6615::t_4a48080ccaeb98 11
+docs/agents/pull-requests.md
+  s_d2b5b8458c6615::t_997cd2a2a90067 7-8,25-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b5d5fe42312c4ccc7add65f8718ed70e3b8fab37",
+  "prompts": {},
+  "sessions": {
+    "s_d2b5b8458c6615": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "303802ff-3f35-47f5-9124-88716e021aa1",
+        "model": "unknown"
+      },
+      "human_author": "Brandon Ly <git@brndn.ly>"
+    }
+  }
+}
