@@ -166,7 +166,7 @@ The lenses:
 
 On a sensitive change, add the **bug reader** once, alongside the tier's lenses in round 1.
 Use the shared bug reader role and title the launch `<issue number or branch> r1 bugs`.
-If `orchestrator_capabilities` does not list that provider for child tasks or the diff adds
+If that provider cannot run a child task or the diff adds
 or removes a credential, skip the launch and record it in the PR body's Review section.
 
 Redact credentials from the round-1 review pack and omit other reviewers' findings. Ask the
