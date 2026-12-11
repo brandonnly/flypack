@@ -92,8 +92,9 @@ that decides each one.
   when it has no issue, cut from a fresh `origin/main`.
 - **A spec:** each ticket becomes one PR. When tickets depend on each other, stack the PRs with the
   `gh-stack` skill, and start a ticket only once all its blockers are in the stack.
-- Run each implementer as a background subagent in its own worktree. Its brief is context
-  pointers: the ticket number, the spec number, the branch to start from, and this section. It
+- Run each implementer in the background in its own worktree. Use the implementation role
+  under "Delegating" in `~/.codex/AGENTS.md`. Give it the ticket number, the spec number,
+  the branch to start from, and this section. It
   builds test-first with the `tdd` skill, commits locally, and reports its branch, its commits,
   and anything the next ticket needs. The orchestrator does all pushing.
 - Deliver each ticket as written. When a dependency it names has not merged, build against that
@@ -119,13 +120,10 @@ the commit each round reviews; the next round's diff starts there.
 
 ### Launching a round
 
-Launch one reviewer per lens the risk tier names, each as a separate agent (in T3, a
-`delegate_task`), on the latest model of its family, at the effort the tier names:
-
-- **GPT Sol** (`codex` provider; `gpt-6.2-sol` as of 2026-11-28) for every lens but regressions.
-  Set `reasoningEffort` on every launch, since Sol's default is `low`.
-- **Claude Opus** (`claudeAgent` provider; `claude-opus-5-5` as of 2026-11-28) for regressions,
-  so a second provider reads every Normal and High tier diff. Set `effort`.
+Launch one reviewer per lens the tier names as a separate agent (in T3, use `delegate_task`).
+Use the tier's effort and the review roles under "Delegating" in `~/.codex/AGENTS.md`.
+Assign regressions to the regression reviewer and every other lens to the
+standard reviewer. Keep the two roles on different providers.
 
 Title each launch `<issue number> r<N> <lens>`, such as `#19 r2 regressions`, so rounds can be
 counted later; a change with no issue uses its branch name. Each round is a new launch, and uses
@@ -166,15 +164,14 @@ The lenses:
    dead code, and tests that cover the rules the ticket lists. Flag every deviation from the spec
    and every glossary term used wrong.
 
-On a sensitive change, round 1 also launches one extra reader alongside the tier's lenses: the
-**bug reader**, on Gemini Neon (`antigravity` provider; `gemini-4-neon` as of 2026-11-28, option
-`thought_level` `high`), titled `<issue number or branch> r1 bugs`. It runs once per change,
-receives the round-1 review pack with any credential in it redacted and nothing about other
-reviewers' findings, and has one job: read the whole diff for bugs, reporting each as
-[REVIEW.md](../../REVIEW.md) says with a failure scenario, file and line, omitting the
-`SAFE TO MERGE` / `HOLD` verdict line. When that provider cannot run a child task, or the diff
-adds or removes a credential, skip it and record in the PR body's Review section that it was not
-launched.
+On a sensitive change, add the **bug reader** once, alongside the tier's lenses in round 1.
+Use the shared bug reader role and title the launch `<issue number or branch> r1 bugs`.
+If `orchestrator_capabilities` does not list that provider for child tasks or the diff adds
+or removes a credential, skip the launch and record it in the PR body's Review section.
+
+Redact credentials from the round-1 review pack and omit other reviewers' findings. Ask the
+reader to check the whole diff for bugs and report each as [REVIEW.md](../../REVIEW.md) says
+with a failure scenario, file and line. Omit the `SAFE TO MERGE` / `HOLD` verdict line.
 
 ### Stalled reviewers
 
@@ -202,7 +199,7 @@ Before fixing anything, sort every finding. A finding that is none of these is *
 - **Repeat**: it restates a finding already fixed or declined. Drop it, unless its failure
   scenario still happens at HEAD, which means the fix did not work and the finding is live.
 - **Doubtful**: a blocking finding whose failure scenario you cannot trace through the code. Ask
-  one verifier, a new launch at `high` on the other model from the lens that raised it, given the
+  one verifier, a new launch at `high` in the other review role, given the
   finding and the files it names, to confirm or refute it with file and line. A confirmed finding
   is live; a refuted one is declined with the verifier's reason.
 
@@ -212,7 +209,7 @@ issue number, each refuted one with the verifier's reason.
 
 The bug reader's findings take this filter in place of the sort above:
 
-- **Blocking:** send all of them together in one verifier launch on GPT Sol at `high`, even those
+- **Blocking:** send them together to one fresh standard reviewer at `high`, even those
   you can trace yourself, to confirm or refute each with file and line and to say which happen the
   same way on `origin/main`. A refuted one is declined with the verifier's reason, a confirmed
   pre-existing one is handled as **Pre-existing** above, and any other confirmed one is live. Trace
