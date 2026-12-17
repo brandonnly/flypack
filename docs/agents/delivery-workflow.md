@@ -86,16 +86,30 @@ the PR opens, after every push, and when it starts or stops waiting on the devel
 Orienting is done when you can name every requirement in the ticket and the issue, ADR or doc
 that decides each one.
 
+## Delegation roles
+
+Use the model and effort assigned to each role in your account's delegation instructions.
+Where a setting is missing, use these defaults. The review tier and verifier rules below
+always set review effort.
+
+- **Implementation** uses the parent agent's model and effort.
+- **Standard reviewer** uses the parent agent's model for every lens except regressions.
+- **Regression reviewer** uses a model from a different provider than the standard reviewer.
+  If the tier requires both and no second provider is available, ask the developer before
+  proceeding. Keep the two reviews independent.
+- **Bug reader** uses a separate agent at `high` effort on the standard reviewer's provider
+  unless configured separately. Follow the round 1 exclusions below.
+
 ## 2. Build
 
 - **One change:** build it on a branch named `<issue-number>-<short-slug>`, or for the change
   when it has no issue, cut from a fresh `origin/main`.
 - **A spec:** each ticket becomes one PR. When tickets depend on each other, stack the PRs with the
   `gh-stack` skill, and start a ticket only once all its blockers are in the stack.
-- Run each implementer in the background in its own worktree. Use the implementation role
-  under "Delegating" in `~/.codex/AGENTS.md`. Give it the ticket number, the spec number,
-  the branch to start from, and this section. It
-  builds test-first with the `tdd` skill, commits locally, and reports its branch, its commits,
+- Run each implementer in the background in its own worktree. Use the implementation
+  role from [Delegation roles](#delegation-roles). Give it the ticket number, the spec number,
+  the branch to start from, and this section. It builds test-first with the `tdd` skill,
+  commits locally, and reports its branch, its commits,
   and anything the next ticket needs. The orchestrator does all pushing.
 - Deliver each ticket as written. When a dependency it names has not merged, build against that
   dependency's documented contract and say so in the PR body.
@@ -121,9 +135,7 @@ the commit each round reviews; the next round's diff starts there.
 ### Launching a round
 
 Launch one reviewer per lens the tier names as a separate agent (in T3, use `delegate_task`).
-Use the tier's effort and the review roles under "Delegating" in `~/.codex/AGENTS.md`.
-Assign regressions to the regression reviewer and every other lens to the
-standard reviewer. Keep the two roles on different providers.
+Use [Delegation roles](#delegation-roles) to select each model and the tier to set its effort.
 
 Title each launch `<issue number> r<N> <lens>`, such as `#19 r2 regressions`, so rounds can be
 counted later; a change with no issue uses its branch name. Each round is a new launch, and uses
@@ -165,9 +177,9 @@ The lenses:
    and every glossary term used wrong.
 
 On a sensitive change, add the **bug reader** once, alongside the tier's lenses in round 1.
-Use the shared bug reader role and title the launch `<issue number or branch> r1 bugs`.
-If that provider cannot run a child task or the diff adds
-or removes a credential, skip the launch and record it in the PR body's Review section.
+Use the [bug reader role](#delegation-roles) and title the launch `<issue number or branch> r1 bugs`.
+If the provider cannot run a child task or the diff adds or removes a credential, skip the
+launch and record it in the PR body's Review section.
 
 Redact credentials from the round-1 review pack and omit other reviewers' findings. Ask the
 reader to check the whole diff for bugs and report each as [REVIEW.md](../../REVIEW.md) says
