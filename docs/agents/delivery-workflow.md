@@ -19,9 +19,9 @@ passed: a plan they grilled and approved settles Scope.
 - **Look.** While the developer is in the session, show them each change they can see, and open
   the PR once they approve the logic and the UI. In an unattended run, the PR's screenshots stand
   in ("Evidence" in [pull-requests.md](pull-requests.md)).
-- **Hold.** A change stops for the developer when a lens stalls twice, when it is guarded ("Risk
-  tiers") and a lens still holds after round 3, or when it carries a P0 or P1 finding left unfixed
-  (step 3).
+- **Hold.** A change stops for the developer when a required regression review lacks a
+  second provider, when a lens stalls twice, when a guarded change still has a lens holding after
+  round 3, or when a P0 or P1 finding remains unfixed (step 3).
 
 Landing is the developer's too: "Landing" in [pull-requests.md](pull-requests.md).
 
@@ -86,15 +86,30 @@ the PR opens, after every push, and when it starts or stops waiting on the devel
 Orienting is done when you can name every requirement in the ticket and the issue, ADR or doc
 that decides each one.
 
+## Delegation roles
+
+Use the model and effort assigned to each role in your account's delegation instructions.
+Where a setting is missing, use these defaults. The review tier and verifier rules below
+always set review effort.
+
+- **Implementation** uses the parent agent's model and effort.
+- **Standard reviewer** uses the parent agent's model for every lens except regressions.
+- **Regression reviewer** uses a model from a different provider than the standard reviewer.
+  If the tier requires both and no second provider is available, follow the
+  [Hold checkpoint](#checkpoints).
+- **Bug reader** uses a separate agent at `high` effort on the standard reviewer's provider
+  unless configured separately. Follow the round 1 exclusions below.
+
 ## 2. Build
 
 - **One change:** build it on a branch named `<issue-number>-<short-slug>`, or for the change
   when it has no issue, cut from a fresh `origin/main`.
 - **A spec:** each ticket becomes one PR. When tickets depend on each other, stack the PRs with the
   `gh-stack` skill, and start a ticket only once all its blockers are in the stack.
-- Run each implementer as a background subagent in its own worktree. Its brief is context
-  pointers: the ticket number, the spec number, the branch to start from, and this section. It
-  builds test-first with the `tdd` skill, commits locally, and reports its branch, its commits,
+- Run each implementer in the background in its own worktree. Use the implementation
+  role from [Delegation roles](#delegation-roles). Give it the ticket number, the spec number,
+  the branch to start from, and this section. It builds test-first with the `tdd` skill,
+  commits locally, and reports its branch, its commits,
   and anything the next ticket needs. The orchestrator does all pushing.
 - Deliver each ticket as written. When a dependency it names has not merged, build against that
   dependency's documented contract and say so in the PR body.
@@ -119,13 +134,8 @@ the commit each round reviews; the next round's diff starts there.
 
 ### Launching a round
 
-Launch one reviewer per lens the risk tier names, each as a separate agent (in T3, a
-`delegate_task`), on the latest model of its family, at the effort the tier names:
-
-- **GPT Sol** (`codex` provider; `gpt-6.2-sol` as of 2026-11-28) for every lens but regressions.
-  Set `reasoningEffort` on every launch, since Sol's default is `low`.
-- **Claude Opus** (`claudeAgent` provider; `claude-opus-5-5` as of 2026-11-28) for regressions,
-  so a second provider reads every Normal and High tier diff. Set `effort`.
+Launch one reviewer per lens the tier names as a separate agent (in T3, use `delegate_task`).
+Use [Delegation roles](#delegation-roles) to select each model and the tier to set its effort.
 
 Title each launch `<issue number> r<N> <lens>`, such as `#19 r2 regressions`, so rounds can be
 counted later; a change with no issue uses its branch name. Each round is a new launch, and uses
@@ -166,15 +176,14 @@ The lenses:
    dead code, and tests that cover the rules the ticket lists. Flag every deviation from the spec
    and every glossary term used wrong.
 
-On a sensitive change, round 1 also launches one extra reader alongside the tier's lenses: the
-**bug reader**, on Gemini Neon (`antigravity` provider; `gemini-4-neon` as of 2026-11-28, option
-`thought_level` `high`), titled `<issue number or branch> r1 bugs`. It runs once per change,
-receives the round-1 review pack with any credential in it redacted and nothing about other
-reviewers' findings, and has one job: read the whole diff for bugs, reporting each as
-[REVIEW.md](../../REVIEW.md) says with a failure scenario, file and line, omitting the
-`SAFE TO MERGE` / `HOLD` verdict line. When that provider cannot run a child task, or the diff
-adds or removes a credential, skip it and record in the PR body's Review section that it was not
-launched.
+On a sensitive change, add the **bug reader** once, alongside the tier's lenses in round 1.
+Use the [bug reader role](#delegation-roles) and title the launch `<issue number or branch> r1 bugs`.
+If the provider cannot run a child task or the diff adds or removes a credential, skip the
+launch and record it in the PR body's Review section.
+
+Redact credentials from the round-1 review pack and omit other reviewers' findings. Ask the
+reader to check the whole diff for bugs and report each as [REVIEW.md](../../REVIEW.md) says
+with a failure scenario, file and line. Omit the `SAFE TO MERGE` / `HOLD` verdict line.
 
 ### Stalled reviewers
 
@@ -202,7 +211,7 @@ Before fixing anything, sort every finding. A finding that is none of these is *
 - **Repeat**: it restates a finding already fixed or declined. Drop it, unless its failure
   scenario still happens at HEAD, which means the fix did not work and the finding is live.
 - **Doubtful**: a blocking finding whose failure scenario you cannot trace through the code. Ask
-  one verifier, a new launch at `high` on the other model from the lens that raised it, given the
+  one verifier, a new launch at `high` in the other review role, given the
   finding and the files it names, to confirm or refute it with file and line. A confirmed finding
   is live; a refuted one is declined with the verifier's reason.
 
@@ -212,9 +221,11 @@ issue number, each refuted one with the verifier's reason.
 
 The bug reader's findings take this filter in place of the sort above:
 
-- **Blocking:** send all of them together in one verifier launch on GPT Sol at `high`, even those
-  you can trace yourself, to confirm or refute each with file and line and to say which happen the
-  same way on `origin/main`. A refuted one is declined with the verifier's reason, a confirmed
+- **Blocking:** use the standard reviewer unless it shares the bug reader's provider. In that
+  case, use the regression reviewer so verification runs on a different provider. Send all
+  blocking findings, even those you can trace yourself, to one fresh verifier at `high`.
+  Ask it to confirm or refute each with file and line and to say which happen the same way
+  on `origin/main`. A refuted one is declined with the verifier's reason, a confirmed
   pre-existing one is handled as **Pre-existing** above, and any other confirmed one is live. Trace
   any finding that launch leaves unsettled (it fails, stalls or skips one) yourself: one that
   happens the same way on `origin/main` is handled as **Pre-existing** above, any other you trace to
