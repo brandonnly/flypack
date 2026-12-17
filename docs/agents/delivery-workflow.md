@@ -19,9 +19,9 @@ passed: a plan they grilled and approved settles Scope.
 - **Look.** While the developer is in the session, show them each change they can see, and open
   the PR once they approve the logic and the UI. In an unattended run, the PR's screenshots stand
   in ("Evidence" in [pull-requests.md](pull-requests.md)).
-- **Hold.** A change stops for the developer when a lens stalls twice, when it is guarded ("Risk
-  tiers") and a lens still holds after round 3, or when it carries a P0 or P1 finding left unfixed
-  (step 3).
+- **Hold.** A change stops for the developer when a required regression review lacks a
+  second provider, when a lens stalls twice, when a guarded change still has a lens holding after
+  round 3, or when a P0 or P1 finding remains unfixed (step 3).
 
 Landing is the developer's too: "Landing" in [pull-requests.md](pull-requests.md).
 
@@ -95,8 +95,8 @@ always set review effort.
 - **Implementation** uses the parent agent's model and effort.
 - **Standard reviewer** uses the parent agent's model for every lens except regressions.
 - **Regression reviewer** uses a model from a different provider than the standard reviewer.
-  If the tier requires both and no second provider is available, ask the developer before
-  proceeding. Keep the two reviews independent.
+  If the tier requires both and no second provider is available, follow the
+  [Hold checkpoint](#checkpoints).
 - **Bug reader** uses a separate agent at `high` effort on the standard reviewer's provider
   unless configured separately. Follow the round 1 exclusions below.
 
