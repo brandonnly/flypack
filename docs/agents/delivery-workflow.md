@@ -221,9 +221,11 @@ issue number, each refuted one with the verifier's reason.
 
 The bug reader's findings take this filter in place of the sort above:
 
-- **Blocking:** send them together to one fresh standard reviewer at `high`, even those
-  you can trace yourself, to confirm or refute each with file and line and to say which happen the
-  same way on `origin/main`. A refuted one is declined with the verifier's reason, a confirmed
+- **Blocking:** use the standard reviewer unless it shares the bug reader's provider. In that
+  case, use the regression reviewer so verification runs on a different provider. Send all
+  blocking findings, even those you can trace yourself, to one fresh verifier at `high`.
+  Ask it to confirm or refute each with file and line and to say which happen the same way
+  on `origin/main`. A refuted one is declined with the verifier's reason, a confirmed
   pre-existing one is handled as **Pre-existing** above, and any other confirmed one is live. Trace
   any finding that launch leaves unsettled (it fails, stalls or skips one) yourself: one that
   happens the same way on `origin/main` is handled as **Pre-existing** above, any other you trace to
